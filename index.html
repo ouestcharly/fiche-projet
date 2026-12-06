@@ -79,7 +79,7 @@ p{max-width:62ch}
 .c-terrain .shot{display:flex;justify-content:center;padding:14px 0 0}
 .c-terrain .shot img{width:auto;height:100%;object-fit:contain;border-radius:14px 14px 0 0;border:3px solid #1a1f1d;border-bottom:0}
 .c-maquette .shot img{object-fit:contain}
-.c-fiche .shot img{object-position:center 20%}
+.c-fiche .shot img{object-position:center top}
 .c-patri .shot img{object-position:left top}
 .c-compare .shot img{object-position:center 52%}
 
@@ -157,6 +157,21 @@ p{max-width:62ch}
   .steps{gap:9px;margin-top:14px}
   .foot{grid-template-columns:1fr;padding:14px 22px}
   .panel,.card{break-inside:avoid}
+  /* cartes en ligne : image à gauche, texte à droite, pour garder les proportions */
+  .bento .card{display:grid!important;grid-template-columns:46% 1fr;grid-column:auto!important;grid-row:auto!important}
+  .bento .card .shot{height:auto!important;min-height:165px;border-bottom:0;border-right:1px solid var(--line)}
+  .bento .card .cap{padding:12px 16px;display:flex;flex-direction:column;justify-content:center}
+  .c-terrain .shot{padding:8px 0!important;display:flex;justify-content:center;align-items:center}
+  .c-terrain .shot img{height:150px!important;width:auto!important;max-height:none}
+  .bento .c-stats{grid-column:1/-1!important;grid-template-columns:430px 1fr!important}
+  .c-stats .shot{height:242px!important;min-height:0}
+  .c-stats .shot img{object-fit:cover;object-position:left center}
+  .collab-vis .shot{aspect-ratio:16/10!important;height:auto!important}
+  .hero{height:270px}
+  .hero .by{display:none}
+  .c-fiche .shot img{object-position:left top!important}
+  .hero{grid-template-columns:1.25fr 1fr}
+
   .c-stats{grid-column:1/-1!important;grid-template-columns:1.7fr 1fr}
   .c-stats .shot{height:200px!important}
   .collab-vis .shot{aspect-ratio:auto;height:165px}
@@ -229,8 +244,8 @@ p{max-width:62ch}
     </article>
 
     <article class="panel card c-fiche">
-      <div class="shot"><img src="assets/fiche_mappe.jpg" alt="Fiche d'une mappe en 3D : cote, lieu de conservation, indice de précision"></div>
-      <div class="cap"><span class="tagline">Comprendre</span><h3>Une fiche pour chaque mappe</h3><p>Cote d'archives, lieu de conservation, lien vers la numérisation et indice de précision du géoréférencement.</p></div>
+      <div class="shot"><img src="assets/fiche_mappe.jpg" alt="Fiche de la mappe de Thonon : indice de précision 5/5, cote, dates, délégué, géomètres, estimateurs"></div>
+      <div class="cap"><span class="tagline">Comprendre</span><h3>Une fiche pour chaque mappe</h3><p>Cote, dates du levé, délégué, géomètres, estimateurs, signataire de la copie, indice de précision sur 5 ; accès direct à la numérisation des Archives.</p></div>
     </article>
 
     <article class="panel card c-patri">
