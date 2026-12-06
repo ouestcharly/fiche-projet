@@ -81,7 +81,7 @@ p{max-width:62ch}
 .c-maquette .shot img{object-fit:contain}
 .c-fiche .shot img{object-position:center 20%}
 .c-patri .shot img{object-position:left top}
-.c-compare .shot img{object-position:center 40%}
+.c-compare .shot img{object-position:center 52%}
 
 /* Collaboratif */
 .collab{background:var(--acc-lt);border-color:#dbe6e0;padding:28px 30px;display:grid;grid-template-columns:.9fr 1.2fr;gap:28px;align-items:start}
@@ -126,27 +126,42 @@ p{max-width:62ch}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
+
+/* Statistiques : panneau large */
+.c-stats{grid-column:1/-1;display:grid;grid-template-columns:1.7fr 1fr}
+.c-stats .shot{height:auto!important;min-height:0;border-bottom:0;border-right:1px solid var(--line)}
+.c-stats .shot img{width:100%;height:100%;object-fit:cover;object-position:left center}
+.c-stats .cap{padding:22px 24px;display:flex;flex-direction:column;justify-content:center}
+.mini{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.mini b{display:block;font-size:20px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.mini span{display:block;font-size:12px;color:var(--mut);line-height:1.3;margin-top:3px}
+@media (max-width:900px){.c-stats{grid-template-columns:1fr}.c-stats .shot{border-right:0;border-bottom:1px solid var(--line);height:240px!important}}
 /* ===== Impression : une page A4 ===== */
 @page{size:A4 portrait;margin:9mm}
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   html,body{background:#fff}
-  body{width:1560px;zoom:.465;margin:0}
+  body{width:1640px;zoom:.443;margin:0}
   .page{padding:0;gap:12px;max-width:none}
   .no-print{display:none!important}
-  .hero{grid-template-columns:1fr 1.15fr;min-height:0;height:300px}
+  .hero{grid-template-columns:1fr 1.15fr;min-height:0;height:250px}
   .hero .vis{order:0}
   .hero .txt{padding:28px 32px}
   .intro{grid-template-columns:1.45fr 1fr}
   .intro .panel{padding:20px 24px}
-  .corpus img{max-height:300px}
+  .corpus img{max-height:245px}
   .bento{grid-template-columns:repeat(3,1fr);gap:12px}
-  .card .shot{height:132px}
+  .card .shot{height:112px}
   .card .cap{padding:11px 16px 13px}
   .collab{grid-template-columns:.9fr 1.2fr;padding:22px 26px}
   .steps{gap:9px;margin-top:14px}
   .foot{grid-template-columns:1fr;padding:14px 22px}
   .panel,.card{break-inside:avoid}
+  .c-stats{grid-column:1/-1!important;grid-template-columns:1.7fr 1fr}
+  .c-stats .shot{height:200px!important}
+  .collab-vis .shot{aspect-ratio:auto;height:165px}
+  .dev-imgs{display:none!important}
+  .c-stats .cap{padding:14px 18px}
 }
 </style>
 </head>
@@ -221,6 +236,19 @@ p{max-width:62ch}
     <article class="panel card c-patri">
       <div class="shot"><img src="assets/patrimoine.jpg" alt="Fiche du recensement architectural genevois affichée sur la mappe"></div>
       <div class="cap"><span class="tagline">Croiser</span><h3>Des données d'aujourd'hui sur le plan d'hier</h3><p>Bâti, parcelles, recensement architectural, adresses : les données publiques s'affichent directement sur la mappe.</p></div>
+    </article>
+    <article class="panel card c-stats">
+      <div class="shot"><img src="assets/statistiques.jpg" alt="Panneau Statistiques : les 21 mappes du délégué Richard reliées dans l'ordre du levé, courbe des levés menés en même temps"></div>
+      <div class="cap">
+        <span class="tagline">Statistiques</span>
+        <h3>Suivre la campagne de 1728-1738</h3>
+        <p>Mappes par délégué et par géomètre, parcours de chacun sur la carte, levés menés en même temps, chronologie jour par jour et numéros de parcelles qui s'allument dans l'ordre du relevé.</p>
+        <div class="mini">
+          <div><b>134</b><span>mappes de la campagne</span></div>
+          <div><b>4,7 mois</b><span>durée moyenne d'un levé</span></div>
+          <div><b>31</b><span>levés en même temps, le 16 décembre 1730</span></div>
+        </div>
+      </div>
     </article>
   </div>
 
