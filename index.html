@@ -42,7 +42,7 @@ p{max-width:62ch}
 .hero .facts b{color:#fff!important}
 .hero .txt{padding:40px 38px;display:flex;flex-direction:column;justify-content:center}
 .hero h1{font-size:clamp(40px,5vw,58px);letter-spacing:-.04em;line-height:1}
-.hero .lead{font-size:18px;line-height:1.45;margin-top:14px;color:var(--mut);max-width:34ch}
+.hero .lead{font-size:18px;line-height:1.45;margin-top:14px;color:var(--mut);max-width:44ch}
 .hero .facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px;font-size:14px;color:var(--mut)}
 .hero .facts b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 .hero .by{font-size:13px;color:var(--mut);margin-top:26px}
@@ -51,19 +51,19 @@ p{max-width:62ch}
 .hero .phone{position:absolute;right:28px;bottom:-40px;width:150px;border-radius:22px;border:4px solid #1a1f1d}
 
 /* Le projet */
-.intro{display:grid;grid-template-columns:1.45fr 1fr;gap:14px}
+.intro{display:grid;grid-template-columns:1fr 1.2fr .8fr;gap:14px}
 .intro .panel{padding:26px 28px;display:flex;flex-direction:column}
 .intro p{margin-top:10px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:auto!important;gap:10px;margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);margin-top:auto!important;gap:10px;margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
 .stat b{display:block;font-size:26px;font-weight:600;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
 .stat span{font-size:13px;color:var(--mut);display:block;margin-top:5px;line-height:1.35}
 .corpus{display:flex;flex-direction:column;gap:10px}
 .corpus img{width:100%;flex:1;min-height:0;max-height:460px;object-fit:contain;margin:0 auto}
 .bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;width:32%;background:var(--acc)}
+.bar i{display:block;height:100%;width:31%;background:var(--acc)}
 .corpus .t{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
 .corpus .t b{color:var(--ink);font-weight:500}
-.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mut)}
+.leg{display:flex;flex-direction:column;flex-wrap:nowrap;gap:4px;font-size:12px;color:var(--mut)}
 .leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
 
 /* Fonctionnalités */
@@ -79,24 +79,32 @@ p{max-width:62ch}
 .c-terrain .shot{display:flex;justify-content:center;padding:14px 0 0}
 .c-terrain .shot img{width:auto;height:100%;object-fit:contain;border-radius:14px 14px 0 0;border:3px solid #1a1f1d;border-bottom:0}
 .c-maquette .shot{background:#eef0ec}
-.c-maquette .shot img{object-fit:contain;padding:10px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.18))}
+.c-maquette .shot.duo{display:grid;grid-template-columns:1.15fr 1fr;gap:6px;align-items:center;padding:8px}
+.c-maquette .shot.duo img{width:100%;height:100%;object-fit:contain;min-width:0}
+.c-maquette .shot.duo img:first-child{filter:drop-shadow(0 2px 6px rgba(0,0,0,.18))}
 .c-fiche .shot img{object-position:center top}
 .c-patri .shot img{object-position:left top}
 .c-compare .shot img{object-position:center 52%}
 
 /* Collaboratif */
-.collab{background:var(--acc-lt);border-color:#dbe6e0;padding:28px 30px;display:grid;grid-template-columns:.8fr 1.5fr;gap:28px;align-items:start}
-.collab>div>p{color:var(--mut);margin-top:10px}
+.collab{background:var(--acc-lt);border-color:#dbe6e0;padding:28px 30px;display:grid;grid-template-columns:1fr;gap:18px;align-items:start}
+.collab .steps{grid-template-columns:repeat(3,1fr);margin-top:0;grid-column:1/-1}
+@media (max-width:700px){.collab .steps{grid-template-columns:1fr}}
+.collab>div>p{color:var(--mut);margin-top:10px;max-width:none}
 .steps{list-style:none;display:grid;gap:12px;margin-top:20px;counter-reset:s}
 .steps li{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start;counter-increment:s;font-size:14.5px;line-height:1.45;color:var(--mut)}
 .steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;border:1.5px solid var(--acc);color:var(--acc);font-weight:600;display:grid;place-items:center;font-size:13px}
 .steps b{color:var(--ink);display:block;font-weight:600}
-.collab-vis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.collab-vis{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:14px;align-items:start}
+.collab-vis .shot.am{aspect-ratio:auto!important;height:auto!important}
+.collab-vis .shot.am img{height:auto;object-fit:contain}
 .collab-vis .shot{aspect-ratio:4/3;border-radius:var(--r-sm);overflow:hidden;background:#fff;border:1px solid #dbe6e0}
 .collab-vis figcaption{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:8px;margin-top:8px}
 .collab-vis .shot img{width:100%;height:100%;object-fit:cover;object-position:left top}
 .collab-vis figcaption img{width:16px;height:16px;flex:none}
 .collab-vis figcaption{align-items:flex-start;line-height:1.4}
+.collab-vis .am-cap img{width:22px;height:22px}
+.collab-vis .am-cap b{color:var(--ink)}
 .annot{background:#fff;border:1px solid #dbe6e0;border-radius:var(--r-sm);padding:14px 16px}
 .annot h3{font-size:15px}
 .annot p{font-size:14px;color:var(--mut);margin-top:3px}
@@ -146,28 +154,69 @@ p{max-width:62ch}
 @media (max-width:900px){.devices{grid-template-columns:1fr}.dev-imgs .ordi,.dev-imgs .tel{height:150px}}
 @media (max-width:900px){.collab-vis{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.collab-vis{grid-template-columns:1fr}}
+
+/* Bloc interfaces */
+.ifaces{display:flex;flex-direction:column;justify-content:center;gap:14px}
+.ifaces .kicker{margin-bottom:0}
+.ifaces .dev-imgs{border:0;padding:0;background:none}
+.ifaces .dev-imgs{position:relative;display:block;margin:6px 0 10px}
+.ifaces .dev-imgs .ordi{display:block;height:auto;width:90%;max-width:none}
+.ifaces .dev-imgs .tel{position:absolute;right:0;bottom:-8%;height:auto;width:27%}
+.ifaces p{font-size:14px;color:var(--mut);margin:0}
+.if-list{list-style:none;display:grid;gap:10px;margin:0}
+.if-list li{font-size:14px;color:var(--mut);line-height:1.4;border-top:1px solid var(--line);padding-top:8px}
+.if-list b{display:block;color:var(--ink);font-weight:600}
+@media (max-width:1000px){.intro{grid-template-columns:1fr 1fr}.ifaces{grid-column:1/-1}}
+@media (max-width:700px){.intro{grid-template-columns:1fr}}
+.c-statcard .shot img{object-position:72% center}
+
+/* Collaboratif : Allmaps en pleine largeur */
+.collab-vis{grid-template-columns:1fr 1fr!important}
+.collab-vis .am-fig{grid-column:1/-1}
+.collab-vis .cat-fig{grid-column:1/-1}
+.collab-vis .cat-fig .shot{aspect-ratio:2.4/1!important}
+
+.collab-vis .shot.am{aspect-ratio:auto!important;height:auto!important}
+.collab-vis .shot.am img{height:auto!important;object-fit:contain!important}
+.collab-vis figure:not(.am-fig) .shot{aspect-ratio:2.2/1!important;height:auto!important}
+@media (max-width:560px){.collab-vis{grid-template-columns:1fr!important}}
+
+/* Collaboratif : disposition finale */
+.collab-vis{grid-template-columns:1.5fr 1fr!important;grid-template-areas:"am am" "cat rip" "cat steps"}
+.collab-vis .am-fig{grid-area:am}
+.collab-vis .cat-fig{grid-area:cat;grid-column:auto!important}
+.collab-vis .rip-fig{grid-area:rip}
+.collab-vis .steps{grid-area:steps;grid-template-columns:1fr!important;grid-column:auto!important;margin-top:0!important;gap:10px!important;align-content:start}
+.collab-vis .cat-fig .shot{aspect-ratio:auto!important;height:auto!important}
+.collab-vis .cat-fig .shot img{height:auto!important;object-fit:contain!important}
+.collab-vis .rip-fig .shot{aspect-ratio:16/9!important;height:auto!important}
+@media (max-width:700px){.collab-vis{grid-template-columns:1fr!important;grid-template-areas:"am" "cat" "rip" "steps"}}
 /* ===== Impression : une page A4 ===== */
 @page{size:A4 portrait;margin:9mm}
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   html,body{background:#fff}
-  body{width:1640px;zoom:.443;margin:0}
+  body{width:1650px;zoom:.448;margin:0}
   .page{padding:0;gap:12px;max-width:none}
   .no-print{display:none!important}
-  .hero{grid-template-columns:1fr 1.15fr;min-height:0;height:250px}
+  .hero{grid-template-columns:1fr 1.15fr}
   .hero .vis{order:0}
   .hero .txt{padding:28px 32px}
-  .intro{grid-template-columns:1.45fr 1fr}
+  .intro{grid-template-columns:1fr 1.2fr .8fr}
   .intro .panel{padding:20px 24px}
   .corpus img{max-height:245px}
   .bento{grid-template-columns:repeat(3,1fr);gap:12px}
   .card .shot{height:112px}
   .card .cap{padding:11px 16px 13px}
-  .collab{grid-template-columns:.8fr 1.5fr;padding:22px 26px}
-  .collab-vis{grid-template-columns:1fr 1fr 1fr}
+  .collab{grid-template-columns:1fr;padding:22px 26px;gap:14px}
   .steps{gap:9px;margin-top:14px}
   .foot{grid-template-columns:1fr;padding:14px 22px}
   .panel,.card{break-inside:avoid}
+  .ifaces{grid-column:auto!important;gap:8px}
+  .ifaces .dev-imgs .ordi{width:70%}
+  .ifaces .dev-imgs .tel{width:21%;right:4%}
+  .if-list{gap:6px}
+  .if-list li{padding-top:5px}
   /* cartes en ligne : image à gauche, texte à droite, pour garder les proportions */
   .bento .card{display:grid!important;grid-template-columns:46% 1fr;grid-column:auto!important;grid-row:auto!important}
   .bento .card .shot{height:auto!important;min-height:165px;border-bottom:0;border-right:1px solid var(--line)}
@@ -177,20 +226,19 @@ p{max-width:62ch}
   .bento .c-stats{grid-column:1/-1!important;grid-template-columns:392px 1fr!important}
   .c-stats .shot{height:220px!important;min-height:0}
   .c-stats .shot img{object-fit:cover;object-position:left center}
-  .collab-vis .shot{aspect-ratio:4/3!important;height:auto!important}
-  .hero{height:255px}
+  .hero{height:auto;min-height:255px}
   .hero .by{display:none}
   .c-fiche .shot img{object-position:left top!important}
   .hero{grid-template-columns:1.25fr 1fr}
 
   .c-stats{grid-column:1/-1!important;grid-template-columns:1.7fr 1fr}
   .c-stats .shot{height:200px!important}
-  .collab-vis .shot{aspect-ratio:auto;height:165px}
-  .devices{grid-template-columns:1fr auto}
-  .dev-imgs{padding:8px 14px}
-  .dev-imgs .ordi,.dev-imgs .tel{height:96px}
-  .devices{align-items:center}
   .c-stats .cap{padding:14px 18px}
+  .collab-vis .shot.am{aspect-ratio:3.6/1!important;height:auto!important}
+  .collab-vis .shot.am img{height:100%!important;object-fit:cover!important;object-position:center top!important}
+  .collab-vis .cat-fig .shot{aspect-ratio:2.05/1!important}
+  .collab-vis .cat-fig .shot img{height:100%!important;object-fit:cover!important;object-position:right top!important}
+  .collab-vis .steps{gap:6px!important}
 }
 </style>
 </head>
@@ -199,10 +247,10 @@ p{max-width:62ch}
 
   <header class="panel hero">
     <div class="txt">
-      <span class="kicker">Cadastre sarde · Haute-Savoie et Genève</span>
+      <span class="kicker">Cadastre sarde 1728-1738 · Haute-Savoie et Genève</span>
       <h1>Mapper l'histoire</h1>
-      <p class="lead">Les plans cadastraux de 1730 posés sur le territoire d'aujourd'hui, à explorer en 3D, sur le terrain ou depuis chez soi.</p>
-      <div class="facts"><span><b>136</b> mappes</span><span><b>135</b> paroisses</span><span><b>1 980</b> km²</span></div>
+      <p class="lead">Les planches du cadastre sarde géoréférencées et superposées au territoire actuel. Un même outil pour consulter, expliquer au public et servir la recherche.</p>
+      <div class="facts"><span><b>136</b> mappes géoréférencées</span><span><b>2 000</b> km²</span></div>
       <div class="by">Charles Bastide-Fouque · 2026</div>
     </div>
     <div class="vis">
@@ -212,72 +260,63 @@ p{max-width:62ch}
 
   <div class="intro">
     <section class="panel corpus" aria-label="Carte du corpus">
-      <span class="kicker">Où en est-on</span>
+      <span class="kicker">Le territoire couvert</span>
       <img src="assets/carte_corpus.svg" alt="Carte des paroisses déjà géoréférencées, de Genève au Mont-Blanc">
-      <div class="t"><span>Haute-Savoie</span><b class="num">96 / 304 paroisses</b></div>
-      <div class="bar" role="img" aria-label="32 %"><i></i></div>
-      <div class="leg"><span><i style="background:#526e65"></i>Haute-Savoie · 116 mappes</span><span><i style="background:#7b1f2e"></i>Genève · 18 mappes</span><span><i style="background:#c4707c"></i>Saint-Victor, Chapitre, Jussy</span></div>
+      <div class="leg"><span><i style="background:#526e65"></i>Mappes des Archives départementales de la Haute-Savoie · 102 paroisses</span><span><i style="background:#7b1f2e"></i>Plans conservés aux Archives d'État de Genève · 17 paroisses</span></div>
     </section>
     <section class="panel">
       <span class="kicker">Le projet</span>
-      <h2>Un cadastre de 1730, remis à sa place</h2>
-      <p>Au XVIIIᵉ siècle, le royaume de Sardaigne fait lever un cadastre de chaque paroisse : maisons, champs, vignes, chemins, propriétaires. Ces mappes dorment aux archives de Haute-Savoie et de Genève.</p>
-      <p>Une à une, elles sont calées sur le cadastre actuel, découpées, assemblées puis publiées sur une carte en ligne. On peut ainsi poser le territoire de 1730 sur celui d'aujourd'hui, parcelle par parcelle.</p>
+      <h2>Une représentation inédite du territoire</h2>
+      <p>Les mappes du cadastre sarde, géoréférencées puis assemblées, se parcourent comme une seule carte, de Genève au Mont-Blanc, en 2D ou en 3D.</p>
+      <p>Les données actuelles s'affichent par-dessus : bâti, parcelles, adresses, orthophotos, inventaires du patrimoine. Chaque mappe renvoie à sa cote et à sa numérisation aux Archives.</p>
       <div class="stats">
         <div class="stat"><b>26 600+</b><span>points de calage placés à la main</span></div>
-        <div class="stat"><b>9,8 m</b><span>d'écart médian à Loisin, mappe de plaine</span></div>
-        <div class="stat"><b>32 %</b><span>de la Haute-Savoie déjà en ligne</span></div>
+        <div class="stat"><b>31 %</b><span>des copies de Haute-Savoie déjà sur la carte</span></div>
       </div>
+    </section>
+    <section class="panel ifaces">
+      <span class="kicker">Deux interfaces</span>
+      <div class="dev-imgs"><img class="ordi" src="assets/i_ordi.jpg" alt="Le site sur ordinateur"><img class="tel" src="assets/i_telephone.jpg" alt="Le site sur téléphone"></div>
+      <ul class="if-list">
+        <li><b>Sur ordinateur</b>Une interface confortable pour consulter les mappes et faire des recherches.</li>
+        <li><b>Sur téléphone</b>Une version pensée pour le terrain, qui affiche votre position sur la mappe. Installable comme une application.</li>
+      </ul>
     </section>
   </div>
 
-  <div class="sec-head devices">
-    <div><span class="kicker">Ce que permet le site</span><h2>Voyager dans le temps, sur ordinateur ou téléphone</h2><p class="dev-txt">Une même carte, pensée pour les deux : menu latéral sur grand écran, tiroirs à portée de pouce sur téléphone. Installable comme une application.</p></div>
-    <div class="dev-imgs"><img class="ordi" src="assets/i_ordi.jpg" alt="Le site sur ordinateur"><img class="tel" src="assets/i_telephone.jpg" alt="Le site sur téléphone"></div>
+  <div class="sec-head">
+    <div><span class="kicker">Ce que permet le site</span><h2>Voyager dans le temps</h2></div>
   </div>
 
   <div class="bento">
     <article class="panel card c-compare">
       <div class="shot"><img src="assets/comparer.jpg" alt="Écran partagé : relief d'un côté, image satellite de l'autre, autour de Genève"></div>
-      <div class="cap"><span class="tagline">Comparer</span><h3>Hier et aujourd'hui, côte à côte</h3><p>Un curseur sépare deux fonds au choix : mappe, satellite, orthophoto de 1932 ou des années 1950.</p></div>
+      <div class="cap"><span class="tagline">La carte</span><h3>Comparez les époques</h3><p>Ouvrez l'écran partagé et choisissez le fond de votre choix : mappe, orthophotos historiques, Cassini, état-major, Dufour ou Siegfried…</p></div>
     </article>
 
     <article class="panel card c-pano">
       <div class="shot"><img src="assets/panorama.jpg" alt="Vue panoramique avec les sommets nommés et leur altitude"></div>
-      <div class="cap"><span class="tagline">Explorer en 3D</span><h3>Le relief, les sommets et la mappe drapée dessus</h3><p>Vue panoramique avec le nom et l'altitude des sommets, hauteur réglable, transparence de la mappe à la demande.</p></div>
+      <div class="cap"><span class="tagline">Explorer en 3D</span><h3>Réalité augmentée</h3><p>Sur le terrain, levez votre téléphone vers le paysage : les sommets et les lieux s'affichent avec leur nom et leur altitude.</p></div>
     </article>
 
     <article class="panel card c-terrain">
       <div class="shot"><img src="assets/tel_geoloc.jpg" alt="Sur téléphone, la position de l'utilisateur sur une mappe de 1730"></div>
-      <div class="cap"><span class="tagline">Sur le terrain</span><h3>« Où étais-je en 1730 ? »</h3><p>La géolocalisation place le point bleu sur la mappe. On se promène dans le village d'aujourd'hui en lisant celui d'hier.</p></div>
+      <div class="cap"><span class="tagline">Sur le terrain</span><h3>Géolocalisez-vous sur la mappe</h3><p>Comme sur une appli de randonnée, votre position GPS s'affiche sur la mappe et se met à jour selon vos déplacements.</p></div>
     </article>
 
     <article class="panel card c-maquette">
-      <div class="shot"><img src="assets/export_pdf.jpg" alt="Export PDF au 1:7 500 en A4 paysage : mappe avec parcelles actuelles, légende, échelle, nord et sources"></div>
-      <div class="cap"><span class="tagline">Fabriquer</span><h3>Plans à l'échelle et maquettes</h3><p>PDF à l'échelle choisie (ici 1:7 500), du A4 au A0, avec légende, échelle, nord et sources. Maquette 3D à partager, fichiers pour découpe laser ou impression 3D.</p></div>
+      <div class="shot duo"><img src="assets/export_pdf.jpg" alt="Export PDF au 1:7 500 en A4 paysage : mappe avec parcelles actuelles, légende, échelle, nord et sources"><img src="assets/maquette.jpg" alt="Maquette 3D d'un massif exportée depuis le site"></div>
+      <div class="cap"><span class="tagline">Fabriquer</span><h3>Des supports pour présenter</h3><p>Préparez vos supports de présentation : plans à l'échelle du A4 au A0, avec légende, échelle et sources, et maquettes en relief pour la découpe laser ou l'impression 3D.</p></div>
     </article>
 
     <article class="panel card c-fiche">
       <div class="shot"><img src="assets/fiche_mappe.jpg" alt="Fiche de la mappe de Thonon : indice de précision 5/5, cote, dates, délégué, géomètres, estimateurs"></div>
-      <div class="cap"><span class="tagline">Comprendre</span><h3>Une fiche pour chaque mappe</h3><p>Cote, dates du levé, délégué, géomètres, estimateurs, signataire de la copie, indice de précision sur 5 ; accès direct à la numérisation des Archives.</p></div>
+      <div class="cap"><span class="tagline">Comprendre</span><h3>Une fiche pour chaque mappe</h3><p>Les cartouches, souvent difficiles à déchiffrer, ont été transcrits : dates, géomètres, délégué, estimateurs et copiste se lisent d'un clic et se retrouvent dans la recherche.</p></div>
     </article>
 
-    <article class="panel card c-patri">
-      <div class="shot"><img src="assets/patrimoine.jpg" alt="Fiche du recensement architectural genevois affichée sur la mappe"></div>
-      <div class="cap"><span class="tagline">Croiser</span><h3>Des données d'aujourd'hui sur le plan d'hier</h3><p>Bâti, parcelles, recensement architectural, adresses : les données publiques s'affichent directement sur la mappe.</p></div>
-    </article>
-    <article class="panel card c-stats">
-      <div class="shot"><img src="assets/statistiques.jpg" alt="Panneau Statistiques : les 21 mappes du délégué Richard reliées dans l'ordre du levé, courbe des levés menés en même temps"></div>
-      <div class="cap">
-        <span class="tagline">Statistiques</span>
-        <h3>Suivre la campagne de 1728-1738</h3>
-        <p>Mappes par délégué et par géomètre, parcours de chacun sur la carte, levés menés en même temps, chronologie jour par jour et numéros de parcelles qui s'allument dans l'ordre du relevé.</p>
-        <div class="mini">
-          <div><b>134</b><span>mappes de la campagne</span></div>
-          <div><b>4,7 mois</b><span>durée moyenne d'un levé</span></div>
-          <div><b>31</b><span>levés en même temps, le 16 décembre 1730</span></div>
-        </div>
-      </div>
+    <article class="panel card c-statcard">
+      <div class="shot"><img src="assets/statistiques.jpg" alt="Panneau Statistiques : les mappes du délégué Richard reliées dans l'ordre du levé, courbe des levés menés en même temps"></div>
+      <div class="cap"><span class="tagline">Statistiques</span><h3>Statistiques et chronologie</h3><p>Filtrez par géomètre, délégué ou année : les statistiques s'affichent en graphiques et les mappes concernées s'allument sur la carte. Un outil pour la recherche comme pour la médiation.</p></div>
     </article>
   </div>
 
@@ -286,42 +325,33 @@ p{max-width:62ch}
       <span class="kicker">Collaboratif</span>
       <h2>Une carte qui s'améliore avec ses visiteurs</h2>
       <p>Chacun peut enrichir la carte : ajouter une annotation sur un lieu, ou améliorer le calage d'une mappe.</p>
+
+    </div>
+    <div class="collab-vis">
+      <figure class="am-fig">
+        <div class="shot am"><img src="assets/allmaps.jpg" alt="L'éditeur Allmaps : points de calage sur la mappe et sur la carte actuelle"></div>
+        <figcaption class="am-cap"><img src="assets/allmaps-logo.svg" alt=""><span><b>Allmaps</b>, l'outil libre de géoréférencement : on relie chaque point de la mappe à sa position actuelle, directement dans le navigateur.</span></figcaption>
+      </figure>
+      <figure class="rip-fig">
+        <div class="shot"><img style="object-position:center 45%" src="assets/annotation.jpg" alt="Annotation « Ancienne chartreuse de Ripaille » avec une gravure ancienne, posée sur la carte en 3D"></div>
+        <figcaption>Annoter : un lieu, un titre, une image, directement sur la carte.</figcaption>
+      </figure>
+      <figure class="cat-fig">
+        <div class="shot"><img style="object-position:center top" src="assets/catalogue.jpg" alt="Panneau Contribuer au géoréférencement : 309 mappes, filtres À géoréférencer, En cours, Sur la carte"></div>
+        <figcaption>Le catalogue des 309 copies : à géoréférencer, en cours, sur la carte.</figcaption>
+      </figure>
       <ol class="steps">
-        <li><div><b>Annoter la carte</b>Tracer à main levée, numéroter, poser un lieu avec un titre et une image : une gravure, une photo, une source.</div></li>
+        <li><div><b>Annoter un lieu</b>Un point sur la carte, un titre, une image : une gravure, une photo, une source.</div></li>
         <li><div><b>Améliorer une mappe</b>Depuis sa fiche, le bouton « Améliorer le géoréférencement » ouvre l'image d'archives dans Allmaps.</div></li>
         <li><div><b>Vérifier et intégrer</b>Les calages proposés sont contrôlés, puis rejoignent la carte de tous.</div></li>
       </ol>
     </div>
-    <div class="collab-vis">
-      <figure>
-        <div class="shot"><img style="object-position:center 40%" src="assets/annotation_trace.jpg" alt="Tracés numérotés dessinés à main levée sur une mappe"></div>
-        <figcaption>Annoter directement la carte : tracés, numéros, notes.</figcaption>
-      </figure>
-      <figure>
-        <div class="shot"><img style="object-position:center 45%" src="assets/annotation.jpg" alt="Annotation « Ancienne chartreuse de Ripaille » avec une gravure ancienne, posée sur la carte en 3D"></div>
-        <figcaption>Ou poser un lieu, avec un titre et une image.</figcaption>
-      </figure>
-      <figure>
-        <div class="shot"><img src="assets/allmaps.jpg" alt="L'éditeur Allmaps : points de calage sur la mappe et sur la carte actuelle"></div>
-        <figcaption><img src="assets/allmaps-logo.svg" alt="">Géoréférencer dans Allmaps, l'outil libre de géoréférencement en ligne.</figcaption>
-      </figure>
-    </div>
-  </section>
 
-  <footer class="panel foot">
-    <div>
-      <div class="who">Charles Bastide-Fouque</div>
-      <p>Mappes : Archives départementales de la Haute-Savoie (1 C d) et Archives d'État de Genève (Cadastre D). Données : SITG, IGN Géoplateforme, swisstopo, Mapterhorn, OpenFreeMap, Esri, BAN, OpenStreetMap. Présentation complète : ouestcharly.github.io/mappe-sarde-presentation</p>
-    </div>
-    <div class="btns no-print">
-      <a class="btn" href="https://ouestcharly.github.io/mappe-sarde-presentation/">Voir la présentation</a>
-      <button class="btn sec" id="imprimer" type="button">Imprimer en A4</button>
-    </div>
-  </footer>
+  </section>
 
 </main>
 <script>
-document.getElementById('imprimer').addEventListener('click',function(){try{window.print();}catch(e){}});
+
 </script>
 </body>
 </html>
