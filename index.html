@@ -46,7 +46,7 @@ p{max-width:62ch}
 .hero .facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px;font-size:14px;color:var(--mut)}
 .hero .facts b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 .hero .by{font-size:13px;color:var(--mut);margin-top:26px}
-.hero .vis{position:relative;min-height:300px}
+.hero .vis{position:relative;min-height:240px}
 .hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero .phone{position:absolute;right:28px;bottom:-40px;width:150px;border-radius:22px;border:4px solid #1a1f1d}
 
@@ -67,6 +67,11 @@ p{max-width:62ch}
 .leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
 
 /* Fonctionnalités */
+.devices{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+.devices .dev-txt{display:block!important;font-size:15px;color:var(--mut);margin-top:8px;max-width:46ch}
+.dev-imgs{display:flex;align-items:flex-end;gap:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 20px}
+.dev-imgs .ordi{height:170px;width:auto}
+.dev-imgs .tel{height:170px;width:auto}
 .sec-head{padding:14px 4px 0}
 .sec-head p{display:none}
 .bento{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -117,6 +122,8 @@ p{max-width:62ch}
   .intro,.collab{grid-template-columns:1fr}
   .bento{grid-template-columns:1fr 1fr}
   .foot{grid-template-columns:1fr}
+  .devices{grid-template-columns:1fr}
+  .dev-imgs .ordi,.dev-imgs .tel{height:150px}
 }
 @media (max-width:560px){
   .page{padding:12px 12px 30px;gap:12px}
@@ -126,26 +133,56 @@ p{max-width:62ch}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
+/* Médiation : frise schématique */
+.timeline{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:18px 22px;background:var(--acc-lt)!important}
+.tl-years{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.tl-bar{position:relative;height:46px;border-top:1px solid #cfdcd5;border-bottom:1px solid #cfdcd5}
+.tl-bar i{position:absolute;height:7px;border-radius:9px;background:var(--acc);opacity:.85}
+.tl-bar i:nth-child(1){top:6px}.tl-bar i:nth-child(2){top:16px;opacity:.6}.tl-bar i:nth-child(3){top:26px;opacity:.75}.tl-bar i:nth-child(4){top:35px;opacity:.5}
+.tl-nums{display:flex;gap:6px}
+.tl-nums b{font-size:12px;font-weight:600;color:#fff;background:#7b1f2e;border-radius:4px;padding:2px 6px;font-variant-numeric:tabular-nums}
+.tl-nums b:nth-child(5){background:none;color:var(--mut)}
+.collab-vis.one{grid-template-columns:1fr}
+.collab-vis.one .shot{aspect-ratio:16/9}
+/* Et demain */
+.next{padding:26px 30px;display:grid;grid-template-columns:.9fr 1.2fr;gap:28px;align-items:start}
+.next p{color:var(--mut);margin-top:10px}
+.evol{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.evol li{border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;font-size:14px;color:var(--mut);line-height:1.4}
+.evol b{display:block;color:var(--ink);font-weight:600}
+@media (max-width:900px){.next{grid-template-columns:1fr}}
+@media (max-width:560px){.evol{grid-template-columns:1fr}.next{padding:22px 20px}}
 /* ===== Impression : une page A4 ===== */
 @page{size:A4 portrait;margin:9mm}
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   html,body{background:#fff}
-  body{width:1560px;zoom:.465;margin:0}
+  body{width:1660px;zoom:.437;margin:0}
+  .devices{grid-template-columns:1fr auto}
+  .dev-imgs{padding:8px 14px}
+  .dev-imgs .ordi,.dev-imgs .tel{height:118px}
+  .devices .dev-txt{display:none!important}
   .page{padding:0;gap:12px;max-width:none}
   .no-print{display:none!important}
-  .hero{grid-template-columns:1fr 1.15fr;min-height:0;height:300px}
+  .hero{grid-template-columns:1fr 1.15fr;min-height:0;height:265px}
   .hero .vis{order:0}
   .hero .txt{padding:28px 32px}
   .intro{grid-template-columns:1.45fr 1fr}
   .intro .panel{padding:20px 24px}
-  .corpus img{max-height:300px}
+  .corpus img{max-height:270px}
   .bento{grid-template-columns:repeat(3,1fr);gap:12px}
-  .card .shot{height:132px}
+  .card .shot{height:110px}
   .card .cap{padding:11px 16px 13px}
   .collab{grid-template-columns:.9fr 1.2fr;padding:22px 26px}
   .steps{gap:9px;margin-top:14px}
-  .foot{grid-template-columns:1fr;padding:14px 22px}
+  .foot{grid-template-columns:1fr;padding:12px 22px}
+  .foot p{max-width:none}
+  .collab p,.next p{max-width:none}
+  .next{grid-template-columns:.9fr 1.2fr;padding:20px 26px}
+  .collab-vis.one .shot{aspect-ratio:auto;height:165px}
+  .dev-imgs{display:none!important}
+  .devices{display:block}
+  .evol li{padding:9px 12px}
   .panel,.card{break-inside:avoid}
 }
 </style>
@@ -155,11 +192,11 @@ p{max-width:62ch}
 
   <header class="panel hero">
     <div class="txt">
-      <span class="kicker">Cadastre sarde · Haute-Savoie et Genève</span>
+      <span class="kicker">Cadastre sarde 1728-1738 · Genève et Haute-Savoie</span>
       <h1>Mapper l'histoire</h1>
-      <p class="lead">Les plans cadastraux de 1730 posés sur le territoire d'aujourd'hui, à explorer en 3D, sur le terrain ou depuis chez soi.</p>
-      <div class="facts"><span><b>132</b> mappes</span><span><b>118</b> paroisses</span><span><b>1 958</b> km²</span></div>
-      <div class="by">Charles Bastide-Fouque · 2026</div>
+      <p class="lead">Les mappes originales posées sur le territoire d'aujourd'hui : un même outil pour exposer, expliquer au public et servir la recherche.</p>
+      <div class="facts"><span><b>136</b> mappes originales géoréférencées</span><span><b>~2 000</b> km²</span><span>en 2D, en 3D et sur le terrain</span></div>
+      <div class="by">Charles Bastide-Fouque · décembre 2026</div>
     </div>
     <div class="vis">
       <img class="bgimg" src="assets/hero_3d.jpg" alt="Une mappe sarde drapée sur le relief des Alpes, vue en 3D">
@@ -170,76 +207,77 @@ p{max-width:62ch}
     <section class="panel corpus" aria-label="Carte du corpus">
       <span class="kicker">Où en est-on</span>
       <img src="assets/carte_corpus.svg" alt="Carte des paroisses déjà géoréférencées, de Genève au Mont-Blanc">
-      <div class="t"><span>Haute-Savoie</span><b class="num">101 / 310 paroisses</b></div>
+      <div class="t"><span>Haute-Savoie</span><b class="num">96 / 304 paroisses</b></div>
       <div class="bar" role="img" aria-label="33 %"><i></i></div>
-      <div class="leg"><span><i style="background:#526e65"></i>Haute-Savoie · 114 mappes</span><span><i style="background:#7b1f2e"></i>Genève · 18 mappes</span><span><i style="background:#c4707c"></i>Micheli, Saint-Victor, Chapitre, Jussy</span></div>
+      <div class="leg"><span><i style="background:#526e65"></i>Haute-Savoie · 116 mappes</span><span><i style="background:#7b1f2e"></i>Genève · 18 mappes</span><span><i style="background:#c4707c"></i>Micheli, Saint-Victor, Chapitre, Jussy</span></div>
+      <div class="t"><span>Savoie</span><b class="num">328 mappes inventoriées, à ouvrir</b></div>
     </section>
     <section class="panel">
       <span class="kicker">Le projet</span>
       <h2>Un cadastre de 1730, remis à sa place</h2>
-      <p>Au XVIIIᵉ siècle, le royaume de Sardaigne fait lever un cadastre de chaque paroisse : maisons, champs, vignes, chemins, propriétaires. Ces mappes dorment aux archives de Haute-Savoie et de Genève.</p>
-      <p>Une à une, elles sont calées sur le cadastre actuel, découpées, assemblées puis publiées sur une carte en ligne. On peut ainsi poser le territoire de 1730 sur celui d'aujourd'hui, parcelle par parcelle.</p>
+      <p>De 1728 à 1738, le royaume de Sardaigne fait lever un cadastre de chaque paroisse : maisons, champs, vignes, chemins, propriétaires. Les mappes sont conservées aux Archives de Haute-Savoie, de Savoie et de Genève.</p>
+      <p>Une à une, elles sont calées sur le cadastre actuel, découpées et assemblées sur une carte en ligne, reliées à leur cote et à leur numérisation. Chacun peut aider à compléter la carte.</p>
       <div class="stats">
-        <div class="stat"><b>26 613</b><span>points de calage placés à la main</span></div>
-        <div class="stat"><b>9,8 m</b><span>d'écart médian à Loisin, mappe de plaine</span></div>
-        <div class="stat"><b>33 %</b><span>de la Haute-Savoie déjà en ligne</span></div>
+        <div class="stat"><b>153 190</b><span>numéros de parcelles lus sur 90 mappes (48 461 vérifiés)</span></div>
+        <div class="stat"><b>848</b><span>personnes dans la recherche</span></div>
+        <div class="stat"><b>88</b><span>levés datés au jour près</span></div>
       </div>
     </section>
   </div>
 
-  <div class="sec-head">
-    <div><span class="kicker">Ce que permet le site</span><h2>Voyager dans le temps, sur ordinateur ou téléphone</h2></div>
-    <p>Une carte web qui marche aussi sur téléphone et s'ajoute à l'écran d'accueil comme une application.</p>
+  <div class="sec-head devices">
+    <div><span class="kicker">Ce que permet le site</span><h2>Voyager dans le temps, sur ordinateur ou téléphone</h2><p class="dev-txt">Utilisable sur ordinateur et sur téléphone, installable comme une application, avec sa position sur le terrain.</p></div>
+    <div class="dev-imgs"><img class="ordi" src="assets/i_ordi.jpg" alt="Le site sur ordinateur"><img class="tel" src="assets/i_telephone.jpg" alt="Le site sur téléphone"></div>
   </div>
 
   <div class="bento">
     <article class="panel card c-compare">
       <div class="shot"><img src="assets/comparer.jpg" alt="Écran partagé : relief d'un côté, image satellite de l'autre, autour de Genève"></div>
-      <div class="cap"><span class="tagline">Comparer</span><h3>Hier et aujourd'hui, côte à côte</h3><p>Un curseur sépare deux fonds au choix : mappe, satellite, orthophoto de 1932 ou des années 1950, plan Micheli.</p></div>
+      <div class="cap"><span class="tagline">La carte</span><h3>Comparer les époques</h3><p>Mappes superposées aux orthophotos de 1932 à aujourd'hui, aux cartes de Cassini, d'état-major, Dufour, Siegfried et aux plans genevois, avec un écran partagé.</p></div>
     </article>
 
     <article class="panel card c-pano">
       <div class="shot"><img src="assets/panorama.jpg" alt="Vue panoramique avec les sommets nommés et leur altitude"></div>
-      <div class="cap"><span class="tagline">Explorer en 3D</span><h3>Le relief, les sommets et la mappe drapée dessus</h3><p>Vue panoramique avec le nom et l'altitude des sommets, hauteur réglable, transparence de la mappe à la demande.</p></div>
+      <div class="cap"><span class="tagline">La 3D</span><h3>Les mappes drapées sur le relief</h3><p>Vue 3D, maquette 3D à partager en ligne, vidéo de survol, et sur le terrain le téléphone superpose lieux et sommets au paysage.</p></div>
     </article>
 
-    <article class="panel card c-terrain">
-      <div class="shot"><img src="assets/tel_geoloc.jpg" alt="Sur téléphone, la position de l'utilisateur sur une mappe de 1730"></div>
-      <div class="cap"><span class="tagline">Sur le terrain</span><h3>« Où étais-je en 1730 ? »</h3><p>La géolocalisation place le point bleu sur la mappe. On se promène dans le village d'aujourd'hui en lisant celui d'hier.</p></div>
+    <article class="panel card c-fiche">
+      <div class="shot"><img src="assets/fiche_mappe.jpg" alt="Fiche d'une mappe : cote, lieu de conservation, indice de précision"></div>
+      <div class="cap"><span class="tagline">La recherche</span><h3>Par lieu, par personne, par parcelle</h3><p>Fiche de chaque paroisse : levé, géomètre, délégué, cote, cartouche transcrit. Numéros de parcelles lus par reconnaissance d'écriture entraînée sur la graphie des mappes. Données GeoJSON et CSV citables.</p></div>
+    </article>
+
+    <article class="panel card c-media">
+      <div class="shot timeline" aria-hidden="true">
+        <div class="tl-years"><span>1728</span><span>1730</span><span>1732</span><span>1734</span><span>1738</span></div>
+        <div class="tl-bar"><i style="left:4%;width:30%"></i><i style="left:18%;width:44%"></i><i style="left:40%;width:30%"></i><i style="left:58%;width:34%"></i></div>
+        <div class="tl-nums"><b>1</b><b>2</b><b>3</b><b>4</b><b>…</b></div>
+      </div>
+      <div class="cap"><span class="tagline">La médiation</span><h3>Revivre les levés, jour après jour</h3><p>Chronologie des levés sur tout le territoire, numéros de parcelles qui s'allument dans l'ordre du relevé, statistiques sur les géomètres et délégués, visite guidée.</p></div>
     </article>
 
     <article class="panel card c-maquette">
       <div class="shot"><img src="assets/maquette.jpg" alt="Maquette 3D d'un massif exportée depuis le site"></div>
-      <div class="cap"><span class="tagline">Fabriquer</span><h3>Maquettes et plans à l'échelle</h3><p>Export PDF, maquette 3D à partager, fichiers pour découpe laser ou impression 3D.</p></div>
+      <div class="cap"><span class="tagline">L'exposition</span><h3>Des supports prêts à imprimer</h3><p>PDF à l'échelle du A4 au A0, affiches, maquettes physiques : découpe laser, impression 3D, gravure, fichiers pour la CAO.</p></div>
     </article>
 
-    <article class="panel card c-fiche">
-      <div class="shot"><img src="assets/fiche_mappe.jpg" alt="Fiche d'une mappe en 3D : cote, lieu de conservation, indice de précision"></div>
-      <div class="cap"><span class="tagline">Comprendre</span><h3>Une fiche pour chaque mappe</h3><p>Cote d'archives, lieu de conservation, lien vers la numérisation et indice de précision du géoréférencement.</p></div>
-    </article>
-
-    <article class="panel card c-patri">
-      <div class="shot"><img src="assets/patrimoine.jpg" alt="Fiche du recensement architectural genevois affichée sur la mappe"></div>
-      <div class="cap"><span class="tagline">Croiser</span><h3>Des données d'aujourd'hui sur le plan d'hier</h3><p>Bâti, parcelles, recensement architectural, adresses : les données publiques s'affichent directement sur la mappe.</p></div>
+    <article class="panel card c-user">
+      <div class="shot"><img style="object-position:center 45%" src="assets/annotation.jpg" alt="Annotation « Ancienne chartreuse de Ripaille » avec une gravure, posée sur la carte en 3D"></div>
+      <div class="cap"><span class="tagline">Pour chacun</span><h3>Ses notes et ses propres couches</h3><p>Annotations personnelles (notes, photos, liens, tracés). Ajout de fichiers (Shapefile, GeoPackage, KML, CSV, GeoTIFF) ou de flux WMS/WMTS, avec un catalogue IGN, swisstopo et SITG.</p></div>
     </article>
   </div>
 
   <section class="panel collab">
     <div>
       <span class="kicker">Collaboratif</span>
-      <h2>Une carte qui s'améliore avec ses visiteurs</h2>
-      <p>Chacun peut enrichir la carte : ajouter une annotation sur un lieu, ou améliorer le calage d'une mappe.</p>
+      <h2>Une carte complétée par ses visiteurs</h2>
+      <p>N'importe qui peut géoréférencer une mappe depuis le site, à partir des images IIIF des Archives : les 309 copies des mappes de Haute-Savoie et, en essai, le cadastre français.</p>
       <ol class="steps">
-        <li><div><b>Annoter un lieu</b>Un point sur la carte, un titre, une image : une gravure, une photo, une source.</div></li>
-        <li><div><b>Améliorer une mappe</b>Depuis sa fiche, le bouton « Améliorer le géoréférencement » ouvre l'image d'archives dans Allmaps.</div></li>
-        <li><div><b>Vérifier et intégrer</b>Les calages proposés sont contrôlés, puis rejoignent la carte de tous.</div></li>
+        <li><div><b>Choisir une mappe</b>La carte d'avancement par commune montre ce qui reste à faire.</div></li>
+        <li><div><b>La caler dans Allmaps</b>L'éditeur s'ouvre depuis le site ; la contribution apparaît sur la carte.</div></li>
+        <li><div><b>Vérifier et intégrer</b>Repérées chaque jour, vérifiées puis intégrées ; chaque contributeur est remercié.</div></li>
       </ol>
     </div>
-    <div class="collab-vis">
-      <figure>
-        <div class="shot"><img style="object-position:center 45%" src="assets/annotation.jpg" alt="Annotation « Ancienne chartreuse de Ripaille » avec une gravure ancienne, posée sur la carte en 3D"></div>
-        <figcaption>Annoter : un lieu, un titre, une image, directement sur la carte.</figcaption>
-      </figure>
+    <div class="collab-vis one">
       <figure>
         <div class="shot"><img src="assets/allmaps.jpg" alt="L'éditeur Allmaps : points de calage sur la mappe et sur la carte actuelle"></div>
         <figcaption><img src="assets/allmaps-logo.svg" alt="">Géoréférencer dans Allmaps, l'outil libre de géoréférencement en ligne.</figcaption>
@@ -247,13 +285,26 @@ p{max-width:62ch}
     </div>
   </section>
 
+  <section class="panel next">
+    <div>
+      <span class="kicker">Et demain</span>
+      <h2>Vers le tricentenaire du cadastre sarde</h2>
+      <p>Un même outil pour exposer, expliquer au public et servir la recherche, alimenté par les habitants eux-mêmes. Il peut s'élargir à d'autres fonds :</p>
+    </div>
+    <ul class="evol">
+      <li><b>Mappes de Savoie, cadastre français</b>328 mappes déjà inventoriées, autres fonds intégrables.</li>
+      <li><b>Images, cartes postales, photographies</b>localisées sur la carte.</li>
+      <li><b>Registres notariaux</b>lus par reconnaissance d'écriture et reliés aux parcelles.</li>
+      <li><b>Un inventaire géospatialisé</b>pour retrouver sur la carte tout ce que les Archives conservent sur un lieu.</li>
+    </ul>
+  </section>
+
   <footer class="panel foot">
     <div>
       <div class="who">Charles Bastide-Fouque</div>
-      <p>Mappes : Archives départementales de la Haute-Savoie (1 C d) et Archives d'État de Genève (Cadastre D). Données : SITG, IGN Géoplateforme, swisstopo, Mapterhorn, OpenFreeMap, Esri, BAN, OpenStreetMap. Présentation complète : ouestcharly.github.io/mappe-sarde-presentation</p>
+      <p>Mappes : Archives départementales de la Haute-Savoie, Archives d'État de Genève ; inventaire des Archives de la Savoie. Données du site au 27 novembre 2026. Données : SITG, IGN Géoplateforme, swisstopo, Mapterhorn, OpenFreeMap, Esri, BAN, OpenStreetMap. Site en accès restreint, démonstration sur demande.</p>
     </div>
     <div class="btns no-print">
-      <a class="btn" href="https://ouestcharly.github.io/mappe-sarde-presentation/">Voir la présentation</a>
       <button class="btn sec" id="imprimer" type="button">Imprimer en A4</button>
     </div>
   </footer>
